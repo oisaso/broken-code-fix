@@ -1,6 +1,6 @@
 # FIXES.md — what was wrong and why
 
-Six defects planted across two files. Each has a failing test in `before/`
+Six defects planted in one file. Each has a failing test in `before/`
 that passes in `after/`. The seventh test is a control: it passes in both,
 which proves the suite measures real defects, not rigged assertions.
 
@@ -20,7 +20,7 @@ which proves the suite measures real defects, not rigged assertions.
 - Errors as values in `main`: the CLI prints a clean message and exits 1,
   no traceback in a user's face.
 - No behavior changes beyond the bugs — same commands, same output format.
-  A buyer's existing scripts keep working.
+  Scripts that already use it keep working.
 
 ## Proof
 
@@ -28,9 +28,3 @@ which proves the suite measures real defects, not rigged assertions.
 before/  ->  6 red (5 failures + 1 error), 1 control pass
  after/  ->  7 passed
 ```
-
-## How this maps to the gig
-
-This is the "fix your broken AI-generated code" artifact. A buyer reads the
-table, recognizes two or three symptoms from their own app, and messages you.
-That recognition is the sale.

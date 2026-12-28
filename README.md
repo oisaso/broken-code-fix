@@ -1,50 +1,29 @@
-# Bug-fix demo — broken AI-style code, before and after
+# Broken code, fixed
 
 ![tests](https://github.com/oisaso/broken-code-fix/actions/workflows/tests.yml/badge.svg)
 
-**What it proves:** you can take plausible AI-generated code with six real
-defects, reproduce each failure with a test, fix it without changing behavior,
-and explain every root cause in plain English. This is the proof piece for the
-"fix your broken AI-generated code" gig.
+**Six bugs in a small task tracker, each caught by a failing test, then fixed and explained.** They were put there on purpose, and they are the kind that looks fine in review.
 
-## The two-minute demo
+![The same seven tests before and after the fixes](docs/preview.png)
+
+## See it for yourself
 
 ```bash
-# 1. show it's actually broken
-cd before
-python -m unittest -v
-# -> 6 red (5 failures + 1 error), plus 1 control pass
-
-# 2. show it's fixed
-cd ../after
-python -m unittest -v
-# -> 7 passes
+cd before && python -m unittest -v      # six of seven tests fail
+cd ../after && python -m unittest -v    # all seven pass
 ```
 
-Same code features, same test file. Only `tasktracker.py` differs.
+Both folders have the same tests. Only `tasktracker.py` is different.
 
-## What's inside
+## The bugs
 
-| Path | What it is |
+| What you'd notice | Why it happened |
 |---|---|
-| `before/tasktracker.py` | buggy CLI task tracker (each bug marked `# bug N:`) |
-| `after/tasktracker.py` | fixed version |
-| `before/test_tasktracker.py` | failing suite |
-| `after/test_tasktracker.py` | identical suite, now green |
-| `FIXES.md` | root-cause table: symptom -> cause -> fix |
+| One list grows when another is changed | A default argument shared by every call |
+| `café` turns into `cafÃ©` | The file was read with the wrong encoding |
+| Page 1 is empty | Pages counted from 1, lists from 0 |
+| A new task gets the id of an old one | Ids were made from the length of the list |
+| A quote mark in a title ruins the whole file | JSON was put together by hand |
+| The app starts empty after a crash | An error was caught and hidden |
 
-## Use it in the gig
-
-Attach the repo link and paste the FIXES.md table into the gig description —
-buyers scan for a symptom they recognize. Most will find one ("page 1 is
-empty after an update" / "my file corrupted when the title had quotes").
-
-## Run the app itself
-
-```bash
-cd after
-python tasktracker.py add "write the proposal"
-python tasktracker.py add "send invoice"
-python tasktracker.py list
-python tasktracker.py done 1
-```
+[FIXES.md](FIXES.md) has the full story of each: symptom, cause and fix.
